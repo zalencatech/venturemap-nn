@@ -1,0 +1,91 @@
+{
+  "final_model": {
+    "params": {
+      "n_layers": 1,
+      "hidden_units": 16,
+      "dropout": 0.2,
+      "learning_rate": 0.0060742994857064065,
+      "weight_decay": 0.0005000930757623508,
+      "batch_size": 32,
+      "epochs": 150,
+      "loss": "huber"
+    },
+    "architecture": {
+      "layers": [
+        {
+          "type": "Input",
+          "units": 4
+        },
+        {
+          "type": "Linear",
+          "units": 16,
+          "activation": "ReLU",
+          "dropout": 0.2
+        },
+        {
+          "type": "Output",
+          "units": 1
+        }
+      ],
+      "parameters": 97
+    },
+    "test": {
+      "mae": 10.554,
+      "rmse": 12.842,
+      "r2": 0.732
+    },
+    "baseline_test": {
+      "mae": 24.438,
+      "rmse": 29.497,
+      "r2": -0.412
+    },
+    "reference_gbm_test": {
+      "mae": 13.595,
+      "rmse": 17.439,
+      "r2": 0.506
+    },
+    "seed_spread": {
+      "seeds": [
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0
+      ],
+      "test_mae": [
+        10.37,
+        10.178,
+        10.361,
+        10.136,
+        10.685
+      ],
+      "mean": 10.346,
+      "std": 0.194,
+      "min": 10.136,
+      "max": 10.685
+    }
+  },
+  "tuning": {
+    "tool": "Optuna (TPE sampler)",
+    "trials": 30,
+    "cv": "GroupKFold by country",
+    "folds": 5,
+    "best_trial": 29,
+    "best_cv_mae": 5.212
+  },
+  "leave_one_country_out": {
+    "mae": 6.826,
+    "rmse": 8.741,
+    "r2": 0.865
+  },
+  "mlflow": {
+    "registered_name": "venturemap-internet-nn",
+    "version": 1,
+    "alias": "champion",
+    "reload": {
+      "identical_predictions": true,
+      "max_abs_difference": 0.0,
+      "rows_compared": 50
+    }
+  }
+}
